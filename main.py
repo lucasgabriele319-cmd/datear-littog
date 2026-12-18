@@ -8,7 +8,6 @@ WEBHOOK = "https://discord.com/api/webhooks/1583303329927274519/DJAjRM7FCaIAPt16
 try:
     r = requests.get("https://thegamestracker.com/server_info/" + SERVER_IP + ":" + str(SERVER_PORT) + "?apikey=" + API_KEY, timeout=15)
     data = r.json()
-
     if data.get("status") == 200:
         jug = data.get("online_players", 0)
         maximo = data.get("max_players", 0)
