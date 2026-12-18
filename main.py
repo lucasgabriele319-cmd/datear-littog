@@ -10,8 +10,13 @@ try:
     data = r.json()
 
     if data.get("status") == 200:
+        jug = data.get("online_players", 0)
+        maximo = data.get("max_players", 0)
         mapa = data.get("map", "?")
-        players = data.get("players", [])
-        jug = len(players) if isinstance(players, list) else data.get("players", 0)
-        maximo = data.get("maxplayers", 0)
-        content = "**LITTO G #2 | PUBLICO | ARGENTINA**\nIP: " + SERVER_IP + ":" + str(SERVER_PORT) + "\nJugadores: " + str(jug) + "/" + str(maximo) + "\nMapa: " +    
+        content = "**LITTO G #2 | PUBLICO | ARGENTINA**\nIP: " + SERVER_IP + ":" + str(SERVER_PORT) + "\nJugadores: " + str(jug) + "/" + str(maximo) + "\nMapa: " + mapa + "\nSumate!"
+    else:
+        content = "**LITTO G #2 | PUBLICO | ARGENTINA**\nIP: " + SERVER_IP + ":" + str(SERVER_PORT) + " | Server offline"
+except:
+    content = "**LITTO G #2 | PUBLICO | ARGENTINA**\nIP: " + SERVER_IP + ":" + str(SERVER_PORT) + " | Server offline"
+
+requests.post(WEBHOOK, json={"username": "Litto G", "content": content})   
