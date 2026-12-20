@@ -1,11 +1,44 @@
+
+import os
 import requests
-WH="https://discord.com/api/webhooks/1583303329927274519/DJAjRM7FCaIAPt16AgK9BokKcK7bQWqQJ_HMpfPst7KACaHyyumjVivLDnkDwKXjR_g0"
-NL=chr(10)
-c="━━━━━━━━━━━━━━━━━━━━━━"
-c=c+NL+"🎮 **LITTO G #1 | AUTOMIX 3VS3 | ARGENTINA**"
-c=c+NL+"━━━━━━━━━━━━━━━━━━━━━━"
-c=c+NL+"📍 IP: 45.235.98.68:27021"
-c=c+NL+"👥 Jugadores: x/12"
-c=c+NL+"⚡ Sumate!"
-c=c+NL+"━━━━━━━━━━━━━━━━━━━━━━"
-requests.post(WH,json={"username":"Litto G","content":c})   
+import a2s
+
+IP = "45.235.98.68"
+PORT = 27021
+WH = os.environ["DISCORD_WEBHOOK"]
+
+try:
+    info = a2s.info((IP, PORT), timeout=8)
+
+    mensaje = (
+        "━━━━━━━━━━━━━━━━━━━━━━\n"
+        "🟢 **LITTO G #2 | AUTOMIX 3VS3 | ONLINE**\n"
+        "━━━━━━━━━━━━━━━━━━━━━━\n"
+        f"📍 IP: {IP}:{PORT}\n"
+        f"🗺️ Mapa: {info.map_name}\n"
+        f"👥 Jugadores: {info.player_count}/12\n"
+        "⚔️ Modalidad: 3 vs 3\n"
+        "⚡ ¡Sumate a jugar!\n"
+        "━━━━━━━━━━━━━━━━━━━━━━"
+    )
+
+except Exception as e:
+    print("Error:", e)
+
+    mensaje = (
+        "━━━━━━━━━━━━━━━━━━━━━━\n"
+        "🔴 **LITTO G #2 | AUTOMIX 3VS3 | OFFLINE**\n"
+        "━━━━━━━━━━━━━━━━━━━━━━\n"
+        f"📍 IP: {IP}:{PORT}\n"
+        "⚠️ No se pudo consultar el servidor.\n"
+        "━━━━━━━━━━━━━━━━━━━━━━"
+    )
+
+respuesta = requests.post(
+    WH,
+    json={"username": "Litto G Automix 3VS3", "content": mensaje},
+    timeout=15
+)
+
+respuesta.raise_for_status()
+print("Dateo Automix 3VS3 enviado correctamente")
