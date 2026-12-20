@@ -12,7 +12,7 @@ try:
 
     mensaje = (
         "━━━━━━━━━━━━━━━━━━━━━━\n"
-        "🟢 **LITTO G #2 | AUTOMIX 3VS3 | ONLINE**\n"
+        "🟢 **LITTO G #1 | AUTOMIX 3VS3 | ONLINE**\n"
         "━━━━━━━━━━━━━━━━━━━━━━\n"
         f"📍 IP: {IP}:{PORT}\n"
         f"🗺️ Mapa: {info.map_name}\n"
@@ -27,7 +27,7 @@ except Exception as e:
 
     mensaje = (
         "━━━━━━━━━━━━━━━━━━━━━━\n"
-        "🔴 **LITTO G #2 | AUTOMIX 3VS3 | OFFLINE**\n"
+        "🔴 **LITTO G #1 | AUTOMIX 3VS3 | OFFLINE**\n"
         "━━━━━━━━━━━━━━━━━━━━━━\n"
         f"📍 IP: {IP}:{PORT}\n"
         "⚠️ No se pudo consultar el servidor.\n"
