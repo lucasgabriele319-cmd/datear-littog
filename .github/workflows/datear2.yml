@@ -23,4 +23,4 @@ jobs:
       - name: Consultar Automix 3VS3
         env:
           DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
-        run: python main.py
+        run: python main2.py
