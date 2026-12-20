@@ -12,12 +12,12 @@ try:
 
     mensaje = (
         "━━━━━━━━━━━━━━━━━━━━━━\n"
-        "🟢 **LITTO G #2 | ONLINE | ARGENTINA**\n"
+        "🟢 **LITTO G #2 | SERVIDOR PÚBLICO | ONLINE**\n"
         "━━━━━━━━━━━━━━━━━━━━━━\n"
         f"📍 IP: {IP}:{PORT}\n"
         f"🗺️ Mapa: {info.map_name}\n"
         f"👥 Jugadores: {info.player_count}/{info.max_players}\n"
-        "⚡ ¡Sumate!\n"
+        "⚡ ¡Sumate a jugar!\n"
         "━━━━━━━━━━━━━━━━━━━━━━"
     )
 
@@ -26,7 +26,7 @@ except Exception as e:
 
     mensaje = (
         "━━━━━━━━━━━━━━━━━━━━━━\n"
-        "🔴 **LITTO G #2 | OFFLINE**\n"
+        "🔴 **LITTO G #2 | SERVIDOR PÚBLICO | OFFLINE**\n"
         "━━━━━━━━━━━━━━━━━━━━━━\n"
         f"📍 IP: {IP}:{PORT}\n"
         "⚠️ No se pudo consultar el servidor.\n"
