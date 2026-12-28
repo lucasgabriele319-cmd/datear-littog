@@ -9,14 +9,19 @@ WH = os.environ["DISCORD_WEBHOOK"]
 try:
     info = a2s.info((IP, PORT), timeout=8)
 
+    nombres = "No disponible"
+
     try:
         players = a2s.players((IP, PORT), timeout=8)
-        nombres = "\n".join(
-            f"• {p.name}" for p in players if p.name.strip()
-        ) or "Nadie conectado"
+        lista = [
+            f"• {p.name}"
+            for p in players
+            if p.name and p.name.strip()
+        ]
+        nombres = "\n".join(lista) if lista else "Nadie conectado"
+
     except Exception as e:
-        print("No se pudieron obtener los nombres:", e)
-        nombres = "No disponible"
+        print("Error consultando jugadores:", e)
 
     mensaje = (
         "━━━━━━━━━━━━━━━━━━━━━━\n"
@@ -33,4 +38,23 @@ try:
 
 except Exception as e:
     print("Error:", e)
-    mensaje =
+
+    mensaje = (
+        "━━━━━━━━━━━━━━━━━━━━━━\n"
+        "🔴 **GAMEROS ARGENTINA #1 | AUTOMIX 3VS3 | OFFLINE**\n"
+        f"📍 IP: {IP}:{PORT}\n"
+        "⚠️ No se pudo consultar el servidor.\n"
+        "━━━━━━━━━━━━━━━━━━━━━━"
+    )
+
+respuesta = requests.post(
+    WH,
+    json={
+        "username": "GAMEROS ARGENTINA AUTOMIX",
+        "content": mensaje
+    },
+    timeout=15
+)
+
+respuesta.raise_for_status()
+print("Dateo GAMEROS ARGENTINA AUTOMIX enviado correctamente")
