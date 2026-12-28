@@ -1,4 +1,4 @@
-```python
+python
 import os
 import requests
 import a2s
@@ -49,4 +49,4 @@ respuesta = requests.post(
 
 respuesta.raise_for_status()
 print("Dateo Automix 3VS3 enviado correctamente")
-```
+
