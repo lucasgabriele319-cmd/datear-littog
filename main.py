@@ -1,4 +1,4 @@
-
+```python
 import os
 import requests
 import a2s
@@ -9,6 +9,12 @@ WH = os.environ["DISCORD_WEBHOOK"]
 
 try:
     info = a2s.info((IP, PORT), timeout=8)
+    players = a2s.players((IP, PORT), timeout=8)
+
+    nombres = "\n".join(
+        f"• {player.name}" for player in players
+        if player.name.strip()
+    ) or "Nadie conectado"
 
     mensaje = (
         "━━━━━━━━━━━━━━━━━━━━━━\n"
@@ -17,6 +23,8 @@ try:
         f"📍 IP: {IP}:{PORT}\n"
         f"🗺️ Mapa: {info.map_name}\n"
         f"👥 Jugadores: {info.player_count}/{info.max_players}\n"
+        "🎮 **Jugadores conectados:**\n"
+        f"{nombres}\n"
         "⚡ ¡Sumate a jugar!\n"
         "━━━━━━━━━━━━━━━━━━━━━━"
     )
@@ -41,3 +49,4 @@ respuesta = requests.post(
 
 respuesta.raise_for_status()
 print("Dateo enviado correctamente")
+```
